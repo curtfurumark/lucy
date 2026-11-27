@@ -28,6 +28,7 @@ class SettingsViewModel: ViewModel(){
     var categories = emptyList<String>()
     init {
         println("UserViewModel.init()")
+        TopAppbarModule.setTitle("settings")
         _state.update { it.copy(
             isDarkMode = userSettings.darkMode,
             syncWithGoogle = userSettings.syncWithGoogleCalendar,

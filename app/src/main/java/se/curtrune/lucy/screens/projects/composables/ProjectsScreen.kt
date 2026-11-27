@@ -42,10 +42,14 @@ fun ProjectsScreen(onNavigate: (NavKey)->Unit){
     var itemToDelete: Item? by remember {
         mutableStateOf(null)
     }
+    var defaultItem by remember {
+        mutableStateOf(Item())
+    }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val topAppBarState = TopAppbarModule.topAppBarState.collectAsStateWithLifecycle()
     var showAddItemBottomSheet by remember { mutableStateOf(false) }
     var showConfirmDeleteDialog by remember { mutableStateOf(false) }
+    var showAddChildDialog by remember { mutableStateOf(false) }
     val context = LocalContext.current
     Scaffold(
         topBar = {
@@ -92,6 +96,11 @@ fun ProjectsScreen(onNavigate: (NavKey)->Unit){
                     itemToDelete = event.item
                     showConfirmDeleteDialog = true
                 }
+
+                is ProjectsChannel.ShowAddChildDialog -> {
+                    defaultItem = event.defaultItem
+                    showAddChildDialog = true
+                }
             }
         }
     }
@@ -118,6 +127,16 @@ fun ProjectsScreen(onNavigate: (NavKey)->Unit){
                     item = it
                 ))
             })
+        }
+    }
+    if(showAddChildDialog){
+        AddChildDialog(
+            defaultItem = defaultItem,
+            onDismiss = {
+            showAddChildDialog = false
+        }) {
+            viewModel.onEvent(ProjectsEvent.AddChild(it))
+            showAddChildDialog = false
         }
     }
 }

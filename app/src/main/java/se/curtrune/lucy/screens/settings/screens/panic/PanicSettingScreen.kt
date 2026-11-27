@@ -24,6 +24,7 @@ import se.curtrune.lucy.screens.settings.screens.panic.PanicSettingChannel
 import se.curtrune.lucy.screens.settings.screens.panic.PanicSettingEvent
 import se.curtrune.lucy.screens.settings.screens.panic.PanicSettingState
 import se.curtrune.lucy.screens.settings.screens.panic.PanicSettingViewModel
+import se.curtrune.lucy.screens.settings.screens.panic.PendingCard
 import se.curtrune.lucy.screens.settings.screens.panic.UrlCard
 
 
@@ -35,20 +36,22 @@ fun PanicSettingScreen(modifier: Modifier = Modifier){
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
     Column(modifier = modifier.fillMaxSize()){
-        Text(text = "ice")
-        Text(text = "eat a lemon")
-        Text(text = "take a walk")
-        Text(text = "cold shower")
+        PendingCard(state = state) {
+            viewModel.onEvent(PanicSettingEvent.SetPanicOption(PanicOption.PENDING))
+        }
+        Spacer(modifier = Modifier.height(2.dp))
         BreatheSettingCard(state = PanicSettingState(), onBreatheChecked = {
             viewModel.onEvent(PanicSettingEvent.SetBreathe(it))
         })
-        Spacer(modifier = Modifier.height(1.dp))
-        ICECard(state = state, onEvent = {
-            viewModel.onEvent(it)
+        Spacer(modifier = Modifier.height(2.dp))
+        ICECard(state = state, onChecked = {
+            viewModel.onEvent(PanicSettingEvent.SetPanicOption(PanicOption.ICE))
+        }, onNumberChange = {
+            viewModel.onEvent(PanicSettingEvent.SetICE(it))
         })
-        Spacer(modifier = Modifier.height(1.dp))
+        Spacer(modifier = Modifier.height(2.dp))
         PanicOptionCard(option =state.panicOption)
-        Spacer(modifier = Modifier.height(1.dp))
+        Spacer(modifier = Modifier.height(2.dp))
         UrlCard(
             state = state,
             onChecked = {

@@ -21,6 +21,7 @@ import se.curtrune.lucy.classes.PanicOption
 
 @Composable
 fun BreatheSettingCard(state: PanicSettingState, onBreatheChecked: (Boolean)-> Unit){
+    println("BreatheSettingCard ${state.panicOption.name}")
     var checked by remember {
         mutableStateOf(state.panicOption == PanicOption.BREATHE)
     }

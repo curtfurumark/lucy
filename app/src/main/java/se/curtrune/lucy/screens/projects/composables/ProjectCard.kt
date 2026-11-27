@@ -1,15 +1,19 @@
 package se.curtrune.lucy.screens.projects.composables
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
@@ -87,6 +91,12 @@ fun ProjectCard(item: Item, modifier: Modifier = Modifier, onEvent: (ProjectsEve
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Spacer(modifier = Modifier.weight(1f))
+                Icon(
+                    modifier= Modifier.clickable{
+                        onEvent(ProjectsEvent.OnAddChildClicked(item))
+                    },
+                    imageVector = Icons.Default.Add,
+                    contentDescription = "add" )
                 if (item.hasChild()) {
                     Text(text = ">", modifier = Modifier.padding(end = 4.dp))
                 }
@@ -113,7 +123,9 @@ fun ProjectCard(item: Item, modifier: Modifier = Modifier, onEvent: (ProjectsEve
 @PreviewLightDark
 fun PreviewProjectCard(){
     LucyTheme {
-        ProjectCard(item = Item("test"), onEvent = {})
+        val item = Item("do something")
+        item.setHasChild(true)
+        ProjectCard(item = item, onEvent = {})
     }
 
 }

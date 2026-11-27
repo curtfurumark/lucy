@@ -66,14 +66,14 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
-    implementation("androidx.compose.material3:material3:1.5.0-beta01")
+    implementation("androidx.compose.material3:material3:1.5.0-rc01")
     implementation("io.coil-kt:coil-compose:2.7.0")
     implementation("androidx.lifecycle:lifecycle-service:2.11.0")
     implementation("androidx.room:room-ktx:2.8.5")
     implementation("androidx.compose.ui:ui-android:1.12.1")
     implementation("androidx.test.espresso:espresso-core:3.7.0")
-    implementation("androidx.fragment:fragment-compose:1.9.0")
-    implementation("com.google.firebase:firebase-dataconnect:17.4.0")
+    implementation("androidx.fragment:fragment-compose:1.9.1")
+    implementation("com.google.firebase:firebase-dataconnect:18.0.1")
     implementation("androidx.lifecycle:lifecycle-viewmodel-navigation3-android:2.11.0")
     implementation("androidx.compose.runtime:runtime:1.12.1")
     androidTestImplementation(platform("androidx.compose:compose-bom:2026.09.00"))
@@ -83,24 +83,24 @@ dependencies {
     implementation("com.google.android.material:material:1.14.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.2")
     implementation("androidx.navigation:navigation-fragment-ktx:2.10.2")
-    implementation("androidx.navigation:navigation-ui-ktx:2.10.1")
+    implementation("androidx.navigation:navigation-ui-ktx:2.10.2")
     implementation ("androidx.compose.material:material-icons-extended")
-    implementation("com.google.code.gson:gson:2.14.0")
+    implementation("com.google.code.gson:gson:2.15.0")
     //implementation("org.jetbrains.kotlin.plugin.compose:2.1.0")
     implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
 
     //ktor
-    implementation("io.ktor:ktor-client-android:3.5.2")
-    implementation("io.ktor:ktor-client-core:3.5.2")
-    implementation("io.ktor:ktor-client-serialization:3.5.2")
-    implementation("io.ktor:ktor-client-logging:3.5.2")
-    implementation("io.ktor:ktor-client-content-negotiation:3.5.2")
+    implementation("io.ktor:ktor-client-android:3.6.1")
+    implementation("io.ktor:ktor-client-core:3.6.1")
+    implementation("io.ktor:ktor-client-serialization:3.6.1")
+    implementation("io.ktor:ktor-client-logging:3.6.1")
+    implementation("io.ktor:ktor-client-content-negotiation:3.6.1")
     //install json
-    implementation("io.ktor:ktor-serialization-kotlinx-json:3.5.2")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:3.6.1")
 
     //kotlin serialization
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0")
 
     //room
     implementation("androidx.room:room-runtime:2.8.5")
@@ -110,17 +110,17 @@ dependencies {
 
 
     //navigation 3
-    implementation("androidx.navigation3:navigation3-ui:1.1.7")
-    implementation("androidx.navigation3:navigation3-runtime:1.1.7")
+    implementation("androidx.navigation3:navigation3-ui:1.2.1")
+    implementation("androidx.navigation3:navigation3-runtime:1.2.1")
     implementation("androidx.lifecycle:lifecycle-viewmodel-navigation3")
     //whatever
     //implementation("ch.qos.logback:logback-classic:1.5.19")
 
     implementation("androidx.preference:preference-ktx:1.2.1")
-    implementation ("com.github.skydoves:colorpickerview:2.4.0")
+    implementation ("com.github.skydoves:colorpickerview:2.5.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0")
 
-    implementation("androidx.annotation:annotation:1.10.0")
+    implementation("androidx.annotation:annotation:1.11.0")
     implementation("com.google.accompanist:accompanist-permissions:0.37.3")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")

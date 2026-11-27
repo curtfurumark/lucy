@@ -12,6 +12,7 @@ import kotlinx.coroutines.launch
 import se.curtrune.lucy.app.LucindaApplication
 import se.curtrune.lucy.classes.PanicOption
 import se.curtrune.lucy.screens.daycalendar.DayCalendarState
+import se.curtrune.lucy.screens.top_appbar.TopAppbarModule
 
 class PanicSettingViewModel: ViewModel() {
     private val _state = MutableStateFlow(PanicSettingState())
@@ -21,6 +22,7 @@ class PanicSettingViewModel: ViewModel() {
 
     private val settings = LucindaApplication.appModule.userSettings
     init {
+        TopAppbarModule.setTitle("panic settings")
         val panicOption = settings.panicOption
         _state.update { it.copy(
             panicOption = panicOption

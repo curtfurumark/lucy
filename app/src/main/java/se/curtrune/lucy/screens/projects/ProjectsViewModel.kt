@@ -65,6 +65,8 @@ class ProjectsViewModel(private val repository: Repository) : ViewModel() {
             is ProjectsEvent.InsertItem -> {insertItem(event.item)}
             is ProjectsEvent.RequestDelete -> requestDelete(event.item)
             is ProjectsEvent.OnDropDownItemClicked -> onDropDownItemClicked(event.item,event.action)
+            is ProjectsEvent.AddChild -> addChild(event.parent)
+            is ProjectsEvent.OnAddChildClicked -> onAddChildClicked(event.item)
         }
     }
     fun onEvent(event: TopAppBarEvent){
@@ -72,6 +74,17 @@ class ProjectsViewModel(private val repository: Repository) : ViewModel() {
             is TopAppBarEvent.OnSearch -> {filter(event.filter)}
             else -> {
                 message("top bar event not implemented")
+            }
+        }
+    }
+    private fun addChild(child: Item){
+        viewModelScope.launch {
+            if( currentParent == null){
+                _channel.send(ProjectsChannel.ShowMessage("currentParent is null"))
+            }else {
+                currentParent= child.parent
+                currentParent?.let { repository.insertChild(it, child) }
+                setParent(currentParent!!)
             }
         }
     }
@@ -106,6 +119,15 @@ class ProjectsViewModel(private val repository: Repository) : ViewModel() {
         println("...message:(${message})")
         viewModelScope.launch {
             _channel.send(ProjectsChannel.ShowMessage(message))
+        }
+    }
+    private fun onAddChildClicked(parent: Item){
+        println("onAddChildClicked()")
+        val defaultItem = Item()
+        defaultItem.parentId = parent.id
+        defaultItem.parent = parent
+        viewModelScope.launch {
+            _channel.send(ProjectsChannel.ShowAddChildDialog(defaultItem))
         }
     }
     private fun onDropDownItemClicked(item: Item ,action: DropDownItems){
@@ -172,6 +194,15 @@ class ProjectsViewModel(private val repository: Repository) : ViewModel() {
         println("...onLongItemClick(${item.heading})")
         viewModelScope.launch {
             _channel.send(ProjectsChannel.Edit(item))
+        }
+    }
+    private fun setParent(parent: Item){
+        currentParent = parent
+        _state.update{
+            it.copy(
+                items = repository.selectChildren(parent),
+                currentParent = parent,
+                tabs = it.tabs + ProjectTab(parent = parent, index = numberTabs++))
         }
     }
 

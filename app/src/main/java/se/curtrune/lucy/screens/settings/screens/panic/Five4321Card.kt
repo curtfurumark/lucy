@@ -26,7 +26,10 @@ fun Five4321Card(state: PanicSettingState, onChecked: (Boolean)-> Unit){
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically){
             Text(text = "54321")
-            Checkbox(checked = checked, onCheckedChange = {})
+            Checkbox(checked = checked, onCheckedChange = {
+                checked = it
+                onChecked(it)
+            })
 
         }
     }
